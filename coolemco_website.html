@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COOLEMCO - Cooperativa Multiactiva Legado Muñoz Collazos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5f2a;
+            --primary-light: #2d8a42;
+            --secondary: #c9a227;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span:first-child {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 18px;
+            line-height: 1.2;
+        }
+
+        .logo-text span:last-child {
+            font-size: 11px;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero .slogan {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--white);
+            padding: 40px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .title-bar {
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-img::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .values-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .values-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .values-list i {
+            color: var(--primary);
+        }
+
+        /* Services */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--light);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Team / Structure */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .team-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .team-card .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .team-card h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .team-card span {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mission Vision */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .mv-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .mv-card.mission::before { background: var(--primary); }
+        .mv-card.vision::before { background: var(--secondary); }
+
+        .mv-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mv-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* News */
+        .news {
+            background: var(--white);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .news-img {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .news-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .news-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .contact-item div strong {
+            color: var(--dark);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .contact-item div p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 20px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s;
+            }
+
+            nav.active {
+                max-height: 400px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid,
+            .mv-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">
+                    <span>COOLEMCO</span>
+                    <span>COOPERATIVA MULTIACTIVA</span>
+                </div>
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#estructura">Estructura</a></li>
+                    <li><a href="#noticias">Noticias</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>COOLEMCO</h1>
+            <p class="slogan">UN LEGADO A SU SERVICIO</p>
+            <p>Cooperativa Multiactiva Legado Muñoz Collazos. Unidos por la familia, el ahorro y la solidaridad desde 2024. Construyendo bienestar para nuestros asociados y sus familias en el Cauca.</p>
+            <a href="#nosotros" class="btn">Conócenos</a>
+            <a href="#servicios" class="btn btn-outline">Nuestros Servicios</a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>52</h3>
+                <p>Asociados Activos</p>
+            </div>
+            <div class="stat-item">
+                <h3>$51M</h3>
+                <p>Patrimonio Social (2025)</p>
+            </div>
+            <div class="stat-item">
+                <h3>9</h3>
+                <p>Créditos Otorgados</p>
+            </div>
+            <div class="stat-item">
+                <h3>2024</h3>
+                <p>Año de Fundación</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About -->
+    <section id="nosotros">
+        <div class="section-title fade-in">
+            <h2>Nuestra Cooperativa</h2>
+            <div class="title-bar"></div>
+            <p>Una historia de unidad familiar, solidaridad y crecimiento sostenible</p>
+        </div>
+
+        <div class="about-grid fade-in">
+            <div class="about-img">
+                <i class="fas fa-hands-holding-circle"></i>
+            </div>
+            <div class="about-content">
+                <h3>El Legado Muñoz Collazos</h3>
+                <p>COOLEMCO nace del sueño de preservar los valores del matrimonio Críspulo Muñoz y Paulina Collazos: amor a Dios, honestidad, valor de la palabra, responsabilidad, servicio al prójimo y solidaridad comunitaria.</p>
+                <p>Lo que comenzó en 2021 como "La Cadena", una estrategia de ahorro familiar de 12 personas, se transformó el 21 de julio de 2024 en la Cooperativa Multiactiva Legado Muñoz Collazos, con 38 socios fundadores y un propósito claro: <strong>generar bienestar y un mejor nivel de vida para sus asociados y sus familias.</strong></p>
+                <p>Nuestra sede social está en Popayán, Cauca, y nuestro corazón está en Paispamba, municipio de Sotará, donde nacieron las raíces de esta gran familia.</p>
+
+                <ul class="values-list">
+                    <li><i class="fas fa-check-circle"></i> Amor a Dios</li>
+                    <li><i class="fas fa-check-circle"></i> Honestidad</li>
+                    <li><i class="fas fa-check-circle"></i> Valor de la palabra</li>
+                    <li><i class="fas fa-check-circle"></i> Responsabilidad</li>
+                    <li><i class="fas fa-check-circle"></i> Servicio al prójimo</li>
+                    <li><i class="fas fa-check-circle"></i> Solidaridad</li>
+                    <li><i class="fas fa-check-circle"></i> Perseverancia</li>
+                    <li><i class="fas fa-check-circle"></i> Unión familiar</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section style="background: var(--light);">
+        <div class="section-title fade-in">
+            <h2>Misión y Visión</h2>
+            <div class="title-bar"></div>
+        </div>
+
+        <div class="mv-grid fade-in">
+            <div class="mv-card mission">
+                <h3><i class="fas fa-bullseye"></i> Misión</h3>
+                <p>Somos una cooperativa multiactiva que busca contribuir al desarrollo integral de los asociados y sus familias, a través de la oferta de servicios diversificados, enfocados en la solidaridad y el desarrollo sostenible, aplicando una gestión transparente y eficiente.</p>
+            </div>
+            <div class="mv-card vision">
+                <h3><i class="fas fa-eye"></i> Visión</h3>
+                <p>En el año 2035 COOLEMCO será una cooperativa líder en la región, reconocida por su innovación, solidez financiera, y compromiso con el desarrollo social y económico de sus asociados, generando un impacto positivo en la comunidad y promoviendo un futuro sostenible.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="servicios">
+        <div class="section-title fade-in">
+            <h2>Nuestros Servicios</h2>
+            <div class="title-bar"></div>
+            <p>Soluciones solidarias para el crecimiento de nuestros asociados y sus familias</p>
+        </div>
+
+        <div class="services-grid fade-in">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                <h3>Crédito Cooperativo</h3>
+                <p>Préstamos para consumo con garantía admisible, respaldados por los aportes sociales. Tasas justas y trámites ágiles para nuestros asociados. 100% de cumplimiento en pagos.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h3>Ahorro y Aportes</h3>
+                <p>Aportes sociales ordinarios mensuales que fortalecen nuestro patrimonio colectivo. Más de $50 millones en patrimonio social con más del 90% de cumplimiento en aportes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Fondo de Educación</h3>
+                <p>Capacitación en cooperativismo, finanzas personales, inteligencia emocional y herramientas digitales. Formación continua para socios, jóvenes y niños.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-heart"></i></div>
+                <h3>Fondo de Solidaridad</h3>
+                <p>Apoyo en emergencias y situaciones especiales para asociados y sus familias. Demostraciones de solidaridad que reflejan la esencia de los Muñoz Collazos.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Apoyo a Emprendimientos</h3>
+                <p>Fomento a iniciativas empresariales de los asociados y sus familias. Actualmente 5 emprendimientos activos en Popayán, Paispamba, Cali y Santa Marta.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-shield-halved"></i></div>
+                <h3>Reserva Técnica</h3>
+                <p>Fondo de reserva para garantizar la sostenibilidad financiera y el cumplimiento de nuestras obligaciones con todos los asociados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure -->
+    <section id="estructura">
+        <div class="section-title fade-in">
+            <h2>Nuestra Estructura</h2>
+            <div class="title-bar"></div>
+            <p>Órganos de dirección, administración y control democrático</p>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 40px;">
+            <p style="color: var(--gray); max-width: 700px; margin: 0 auto;">COOLEMCO se rige por los principios democráticos del cooperativismo. Nuestros órganos son elegidos por la Asamblea General de Asociados y trabajan con transparencia para el bienestar colectivo.</p>
+        </div>
+
+        <div class="team-grid fade-in">
+            <div class="team-card">
+                <div class="avatar">DM</div>
+                <h4>Doria María Méndez Muñoz</h4>
+                <span>Presidenta</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">CN</div>
+                <h4>Clara Nimia Muñoz Ordoñez</h4>
+                <span>Vicepresidenta</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">TS</div>
+                <h4>Tulia Socorro Muñoz Ñáñez</h4>
+                <span>Tesorera</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">VR</div>
+                <h4>Vilma Rocío Flórez Muñoz</h4>
+                <span>Secretaria</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">SG</div>
+                <h4>Santiago Guerrero Muñoz</h4>
+                <span>Fiscal</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">PG</div>
+                <h4>María del Pilar Gil Muñoz</h4>
+                <span>Vocal</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">CC</div>
+                <h4>Camilo Ernesto Chicangana Muñoz</h4>
+                <span>Vocal</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">JA</div>
+                <h4>Jesús Andrés Astaíza Muñoz</h4>
+                <span>Contador</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <div class="section-title fade-in">
+                <h3 style="font-size: 1.5rem; color: var(--primary);">Junta de Vigilancia</h3>
+                <div class="title-bar"></div>
+            </div>
+            <div class="team-grid fade-in">
+                <div class="team-card">
+                    <div class="avatar">LM</div>
+                    <h4>Lola Muñoz Collazos</h4>
+                    <span>Vigilancia</span>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">LF</div>
+                    <h4>Luis Fernando Muñoz Ñáñez</h4>
+                    <span>Vigilancia</span>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">HP</div>
+                    <h4>Hernán Vicente Pabón Dorado</h4>
+                    <span>Vigilancia</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <div class="section-title fade-in">
+                <h3 style="font-size: 1.5rem; color: var(--primary);">Comité de Educación y Bienestar</h3>
+                <div class="title-bar"></div>
+            </div>
+            <div class="team-grid fade-in">
+                <div class="team-card">
+                    <div class="avatar">MA</div>
+                    <h4>María del Carmen Agredo Muñoz</h4>
+                    <span>Educación</span>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">CL</div>
+                    <h4>Claudia Liliana Carvajal Muñoz</h4>
+                    <span>Educación</span>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">MC</div>
+                    <h4>Manuel Fernando Chicangana Muñoz</h4>
+                    <span>Educación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="news" id="noticias">
+        <div class="section-title fade-in">
+            <h2>Actualidad COOLEMCO</h2>
+            <div class="title-bar"></div>
+            <p>Las últimas noticias y logros de nuestra cooperativa</p>
+        </div>
+
+        <div class="news-grid fade-in">
+            <div class="news-card">
+                <div class="news-img"><i class="fas fa-file-lines"></i></div>
+                <div class="news-content">
+                    <div class="news-date">Febrero 2026</div>
+                    <h3>Aprobación del Plan Estratégico 2026-2030</h3>
+                    <p>El Consejo de Administración aprobó el Plan Estratégico que orientará el accionar de COOLEMCO durante los próximos cinco años, con 7 líneas estratégicas y programas definidos.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img"><i class="fas fa-laptop-code"></i></div>
+                <div class="news-content">
+                    <div class="news-date">Junio 2025</div>
+                    <h3>Modernización Tecnológica</h3>
+                    <p>Implementamos un aplicativo de software de Knowark SAS para la gestión moderna y sistematizada de créditos, mejorando la precisión en cálculos y garantías.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img"><i class="fas fa-chart-line"></i></div>
+                <div class="news-content">
+                    <div class="news-date">Marzo 2025</div>
+                    <h3>Primera Asamblea General Anual</h3>
+                    <p>Celebramos con éxito nuestra primera Asamblea General Anual, demostrando solidez y transparencia ante la familia asociada. Patrimonio social supera los $50 millones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto">
+        <div class="section-title fade-in">
+            <h2>Contacto</h2>
+            <div class="title-bar"></div>
+            <p>Estamos aquí para atenderte. Comunícate con nosotros.</p>
+        </div>
+
+        <div class="contact-grid fade-in">
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <strong>Sede Social</strong>
+                        <p>Popayán, Cauca, Colombia</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-map-pin"></i>
+                    <div>
+                        <strong>Radio de Acción Principal</strong>
+                        <p>Municipio de Sotará (Paispamba), Cauca</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-building-columns"></i>
+                    <div>
+                        <strong>Registro</strong>
+                        <p>Inscrita en Cámara de Comercio del Cauca<br>Superintendencia de Economía Solidaria<br>Régimen Tributario Especial DIAN (ESAL)</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <strong>Asociados</strong>
+                        <p>52 asociados activos distribuidos en Popayán, Paispamba, Medellín, Cali, Santa Marta y Suiza.</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horario de Atención</strong>
+                        <p>Lunes a Viernes: 8:00 a.m. - 5:00 p.m.<br>Sábados: 8:00 a.m. - 12:00 m.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Escríbenos</h3>
+                <form onsubmit="event.preventDefault(); alert('Gracias por tu mensaje. Pronto te contactaremos.');">
+                    <div class="form-group">
+                        <label>Nombre completo</label>
+                        <input type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="Tu número de contacto">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>COOLEMCO</h3>
+                <p>Cooperativa Multiactiva Legado Muñoz Collazos. Una organización sin ánimo de lucro del tipo Economía Solidaria, comprometida con el bienestar de sus asociados y sus familias.</p>
+                <p style="margin-top: 15px; color: var(--secondary); font-weight: 600;">"Un Legado a su Servicio"</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#estructura">Estructura</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#servicios">Crédito Cooperativo</a></li>
+                    <li><a href="#servicios">Ahorro y Aportes</a></li>
+                    <li><a href="#servicios">Fondo de Educación</a></li>
+                    <li><a href="#servicios">Fondo de Solidaridad</a></li>
+                    <li><a href="#servicios">Apoyo a Emprendimientos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Estatutos</a></li>
+                    <li><a href="#">Reglamento Interno</a></li>
+                    <li><a href="#">Estados Financieros</a></li>
+                    <li><a href="#">Plan Estratégico 2026-2030</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 COOLEMCO - Cooperativa Multiactiva Legado Muñoz Collazos. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px;">Popayán, Cauca - Colombia | Entidad sin ánimo de lucro - Economía Solidaria</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navbar').classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navbar').classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header shadow on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
